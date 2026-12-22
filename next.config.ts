@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
         destination: "https://nishant.top/:path*",
         permanent: true,
       },
+      // Only the production aliases: preview deployments have other hosts and keep working.
+      ...["nishant-portfolio-phi.vercel.app", "nishant-portfolio-sable.vercel.app"].map((value) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value }],
+        destination: "https://nishant.top/:path*",
+        permanent: true,
+      })),
     ];
   },
 };

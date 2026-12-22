@@ -6,7 +6,7 @@ import { BotArmy } from "@/components/BotArmy";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SylvaPortfolio } from "@/components/SylvaPortfolio";
 import { projectBySlug, projects } from "@/data/projects";
-import { jsonLd, person, personId, siteUrl, websiteId } from "@/lib/seo";
+import { identityUpdated, jsonLd, person, personId, siteUrl, websiteId } from "@/lib/seo";
 
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ const impact = [
 ];
 
 const experience = [
-  { period: "Now", title: "Executive, Founder's Office", company: "CallHippo", summary: "Lead company-wide AI adoption: 20+ bots live, 40+ people trained, and 80+ shared automations. Also build internal systems such as demo scheduling, a tools hub, and revenue signals." },
+  { period: "Now", title: "Executive, Founder's Office", company: "CallHippo", summary: "Lead company-wide AI adoption: 20+ bots live, 40+ people trained, and 80+ shared automations. Also build internal systems such as demo scheduling, a tools hub, and revenue signals. Brainiacly, which began as an internal knowledge-transfer tool, is now in public beta." },
   { period: "Previous", title: "Executive Assistant to CEO", company: "Sigma Solve", summary: "Built leadership reporting, operating rhythms, dashboards, process improvements, and cross-functional automations." },
   { period: "2024—25", title: "IT Trainer", company: "Vagaro Technologies", summary: "Delivered product training and documentation while supporting SDLC coordination and team mentoring." },
   { period: "2020—24", title: "Customer Support Representative & SME", company: "TTEC India", summary: "Improved support processes and enabled onboarding, software adoption, and subject-matter excellence." },
@@ -40,7 +40,7 @@ const strengths = [
   "Deployment, integrations, and release checks",
 ];
 
-const featuredSlugs = ["grokbot-rollout", "hippomeet", "tools-hub", "gitlab-access-automation"];
+const featuredSlugs = ["grokbot-rollout", "hippomeet", "tools-hub", "brainiacly"];
 const featuredProjects = featuredSlugs.map((slug) => projectBySlug[slug]);
 const moreProjects = projects.filter((project) => !featuredSlugs.includes(project.slug));
 
@@ -62,7 +62,7 @@ export default function HomePage() {
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
     about: { "@id": personId },
-    dateModified: "2026-11-12",
+    dateModified: identityUpdated,
     inLanguage: "en-IN",
   };
 

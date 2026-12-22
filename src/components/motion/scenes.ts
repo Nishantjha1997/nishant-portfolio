@@ -140,17 +140,6 @@ function homeScene(main: HTMLElement, mm: MotionMedia) {
     });
   }
 
-  // Slow push-in on the Three.js moss landscape while the page scrolls.
-  const backdrop = main.querySelector(".sylva-backdrop iframe");
-  if (backdrop) {
-    gsap.fromTo(backdrop, { scale: 1 }, {
-      scale: 1.14,
-      transformOrigin: "50% 35%",
-      ease: "none",
-      scrollTrigger: { trigger: main, start: "top top", end: "bottom bottom", scrub: 1, refreshPriority: -1 },
-    });
-  }
-
   const impact = main.querySelector(".sylva-impact");
   if (impact) {
     reveal(all(":scope > article", impact), impact, { y: 36, stagger: 0.1 });
@@ -181,17 +170,6 @@ function homeScene(main: HTMLElement, mm: MotionMedia) {
       gsap.from(all(".bot-dots i", stats), { scale: 0, autoAlpha: 0, duration: 0.35, ease: "back.out(2.4)", stagger: 0.022, delay: 0.3, scrollTrigger: trigger });
     }
   }
-
-  // Section transitions: glass surfaces open up from an inset, rounded frame as they arrive.
-  all(".sylva-section.glass-surface", main).forEach((surface) => {
-    gsap.fromTo(surface,
-      { clipPath: "inset(70px 36px 0px 36px round 40px)" },
-      {
-        clipPath: "inset(-120px -120px -120px -120px round 0px)",
-        ease: "none",
-        scrollTrigger: { trigger: surface, start: "top bottom", end: "top 30%", scrub: 0.5 },
-      });
-  });
 
   all(".sylva-section h2, .sylva-contact h2", main).forEach((heading) => revealHeading(heading));
   all(".sylva-index, .sylva-section-head > p, .sylva-prose", main).forEach((element) => reveal(element, element, { y: 24 }));
@@ -228,7 +206,7 @@ function homeScene(main: HTMLElement, mm: MotionMedia) {
     }, (context) => {
       if (context.conditions?.pin) {
         gsap.timeline({
-          scrollTrigger: { trigger: capabilityCards, start: "center 55%", end: "+=90%", pin: true, scrub: 0.8, anticipatePin: 1 },
+          scrollTrigger: { trigger: capabilityCards, start: "center 55%", end: "+=90%", pin: true, scrub: 0.8 },
         }).from(cards, {
           yPercent: 55,
           autoAlpha: 0,

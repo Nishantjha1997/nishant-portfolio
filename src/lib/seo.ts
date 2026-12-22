@@ -6,6 +6,9 @@
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nishant.top";
 
+// When the home, about, resume, and contact pages last changed. Used by their JSON-LD and the sitemap.
+export const identityUpdated = "2026-12-22";
+
 export const person = {
   name: "Nishant Jha",
   role: "AI Adoption Lead & Forward-Deployed Builder",
@@ -22,7 +25,7 @@ export const person = {
   metaDescription:
     "Nishant Jha is an AI adoption lead and forward-deployed builder in Ahmedabad. Founder's Office at CallHippo: 20+ AI bots live, 40+ people trained.",
   summary:
-    "Nishant Jha is an AI adoption lead and forward-deployed builder in Ahmedabad, India. He works in the Founder's Office at CallHippo, where he rolled out AI agent teams across the company (20+ bots live, 40+ people trained, 80+ shared automations) and builds internal systems for sales, finance, and operations.",
+    "Nishant Jha is an AI adoption lead and forward-deployed builder in Ahmedabad, India. He works in the Founder's Office at CallHippo, where he rolled out AI agent teams across the company (20+ bots live, 40+ people trained, 80+ shared automations) and builds internal systems for sales, finance, and operations, as well as Brainiacly, a knowledge-transfer product in public beta.",
 };
 
 /*

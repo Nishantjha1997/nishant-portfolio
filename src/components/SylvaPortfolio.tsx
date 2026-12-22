@@ -51,7 +51,7 @@ export function SylvaPortfolio() {
       <iframe
         ref={frameRef}
         title="Living moss landscape"
-        src="/landing-pages/inner-green-3d.html"
+        src="/landing-pages/inner-green-3d.html?backdrop"
         sandbox="allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
         loading="eager"
         onLoad={prepareBackdrop}
