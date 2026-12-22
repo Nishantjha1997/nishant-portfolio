@@ -3,6 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const BACKDROP_STYLE_ID = "nishant-sylva-backdrop";
+const BACKDROP_SRC = "/landing-pages/inner-green-3d.html?backdrop";
+
+// Search crawlers draw WebGL on the CPU, where this scene takes over 25 s and Google's live test of the
+// home page gives up. Without a real GPU, skip it and keep the plain dark background.
+// Matched by name because Chrome does not honour failIfMajorPerformanceCaveat for SwiftShader.
+function hasGpu() {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return false;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+}
 
 export function SylvaPortfolio() {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -11,7 +24,7 @@ export function SylvaPortfolio() {
   const prepareBackdrop = useCallback(() => {
     const frame = frameRef.current;
     const document = frame?.contentDocument;
-    if (!frame || !document?.head) return;
+    if (!frame?.getAttribute("src") || !document?.head) return;
 
     let style = document.getElementById(BACKDROP_STYLE_ID) as HTMLStyleElement | null;
     if (!style) {
@@ -29,6 +42,10 @@ export function SylvaPortfolio() {
       frame.contentWindow?.dispatchEvent(new Event("resize"));
       setReady(true);
     });
+  }, []);
+
+  useEffect(() => {
+    if (frameRef.current && hasGpu()) frameRef.current.src = BACKDROP_SRC;
   }, []);
 
   useEffect(() => {
@@ -51,7 +68,6 @@ export function SylvaPortfolio() {
       <iframe
         ref={frameRef}
         title="Living moss landscape"
-        src="/landing-pages/inner-green-3d.html?backdrop"
         sandbox="allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
         loading="eager"
         onLoad={prepareBackdrop}
