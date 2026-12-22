@@ -1686,6 +1686,9 @@ window.__seek   = v => { clock = v; drawn = null; };
 
   }
 
+  /* ?backdrop: only #scene is visible, so the buttons' WebGL contexts would be pure cost */
+  if (/[?&]backdrop\b/.test(globalThis.location.search)) return;
+
   const hosts = globalThis.document.querySelectorAll('[data-liquid-metal]');
   for (let i = 0; i < hosts.length; i++) mountLiquidMetal(hosts[i]);
 })();
@@ -1736,13 +1739,33 @@ window.__seek   = v => { clock = v; drawn = null; };
     (function loop() { requestAnimationFrame(loop); tick(); })();
   }
 
+  /* ?backdrop: this page sits behind a scrolling one. Drawing 250k blades takes most of an integrated
+     GPU's frame, so hold the last frame while the parent scrolls or an opaque section hides the scene,
+     and draw at ~30 fps while the pointer rests (the wind is slow). dt is clamped, so nothing jumps
+     on resume and an interrupted intro scan simply carries on. */
+  var BACKDROP = /[?&]backdrop\b/.test(location.search);
+  function held(now) {
+    try {
+      var page = parent.document;
+      if (page.documentElement.classList.contains('lenis-scrolling')) return true;
+      var solid = page.querySelectorAll('.bot-army, .sylva-capabilities');
+      for (var i = 0; i < solid.length; i++) {
+        var r = solid[i].getBoundingClientRect();
+        if (r.top <= 0 && r.bottom >= parent.innerHeight) return true;
+      }
+    } catch (e) { /* cross-origin parent: just draw */ }
+    var settled = Math.abs(pointer.x - smooth.x) + Math.abs(pointer.y - smooth.y) < 0.004;
+    return settled && !scanning && now - lastTick < 30;
+  }
+
   var lastTick = 0;
   function tick() {
     var now = performance.now();
+    if (BACKDROP && held(now)) return;
     var dtUI = lastTick ? Math.min((now - lastTick) / 1000, 0.05) : 0.016;
     lastTick = now;
-    drawDock(dtUI);
-    drawSpec(dtUI);
+    /* these, and --px/--py below, only move elements a backdrop keeps hidden */
+    if (!BACKDROP) { drawDock(dtUI); drawSpec(dtUI); }
     aimMoved = false;
     if (parOn) {
       smooth.x += (pointer.x - smooth.x) * 0.055;
@@ -1751,7 +1774,7 @@ window.__seek   = v => { clock = v; drawn = null; };
          writes stop entirely once the pointer settles — no style invalidation
          on an idle page */
       var nx = Math.round(smooth.x * 1000) / 1000, ny = Math.round(smooth.y * 1000) / 1000;
-      if (nx !== lastX || ny !== lastY) {
+      if (!BACKDROP && (nx !== lastX || ny !== lastY)) {
         lastX = nx; lastY = ny;
         heroEl.style.setProperty('--px', nx);
         heroEl.style.setProperty('--py', ny);
@@ -3384,7 +3407,7 @@ window.__seek   = v => { clock = v; drawn = null; };
 
     renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !small });
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.30;
     if ('sRGBEncoding' in THREE) renderer.outputEncoding = THREE.sRGBEncoding;
@@ -3441,7 +3464,8 @@ window.__seek   = v => { clock = v; drawn = null; };
 
     buildAmbient();
     layout();
-    window.addEventListener('resize', layout);
+    /* setSize() clears the canvas, so a held backdrop has to repaint here */
+    window.addEventListener('resize', function () { layout(); if (BACKDROP) renderFrame(); });
     clock = new THREE.Clock();
 
     /* Hold the pulse for a page nobody is looking at: a background tab gets

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
-import { person, siteUrl } from "@/lib/seo";
+import { identityUpdated, person, siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl;
   const lastModified = new Date("2026-08-17");
-  const identityUpdatedAt = new Date("2026-11-12");
+  const identityUpdatedAt = new Date(identityUpdated);
   const staticPages: MetadataRoute.Sitemap = [
     { url: base, lastModified: identityUpdatedAt, changeFrequency: "monthly", priority: 1, images: [`${base}${person.image}`] },
     { url: `${base}/about`, lastModified: identityUpdatedAt, changeFrequency: "monthly", priority: 0.9, images: [`${base}${person.image}`] },

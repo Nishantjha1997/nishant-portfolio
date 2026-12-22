@@ -26,8 +26,8 @@ styles = {
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=8.5, leading=13, textColor=MUTED),
     "section": ParagraphStyle("section", fontName="Helvetica-Bold", fontSize=9, leading=13, textColor=GREEN, spaceBefore=13, spaceAfter=6),
     "role": ParagraphStyle("role", fontName="Helvetica-Bold", fontSize=10, leading=14, textColor=INK, spaceBefore=8),
-    "body": ParagraphStyle("body", fontName="Helvetica", fontSize=8.9, leading=13.8, textColor=INK, spaceAfter=4),
-    "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=8.9, leading=13.8, textColor=INK, leftIndent=12, bulletIndent=1, spaceAfter=5),
+    "body": ParagraphStyle("body", fontName="Helvetica", fontSize=8.9, leading=13.2, textColor=INK, spaceAfter=4),
+    "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=8.9, leading=13.2, textColor=INK, leftIndent=12, bulletIndent=1, spaceAfter=5),
 }
 
 
@@ -78,11 +78,12 @@ story = [
 story += [
     KeepTogether([
         p("Executive, Founder's Office  |  CallHippo  |  Current", "role"),
-        bullet("Lead company-wide AI adoption: trained 40+ people, published shared department-head bots, and built a register of 80+ team automations with a human approval step in every bot that acts."),
+        bullet("Lead company-wide AI adoption: trained 40+ people, published shared department-head bots, and built a register of 80+ team automations with a human approval step in every bot that acts. Gave an AI adoption keynote to two outside companies in November 2026."),
         bullet("Built the Support Head and Refund bots (cited answers; account-history checks before refunds), cutting handling time by about 90%."),
-        bullet("Built and shipped HippoMeet (website demo booking with sales-team routing) and Tools Hub (one sign-in home for six internal tools)."),
+        bullet("Built and shipped HippoMeet (all sales demo booking, with sales-team routing and AI voice reminder calls) and Tools Hub (one sign-in home for 10 internal tools and 39 documented workflows)."),
+        bullet("Turned an internal knowledge-transfer capture tool into Brainiacly, a SaaS product in public beta since 14 December 2026."),
         bullet("Flagged about $10K MRR of at-risk accounts before renewal, designed a controlled price-change test, and set up hiring and an agent team for a new AI builders function."),
-        bullet("Also delivered source-backed internal answers, an evidence-led sales meeting review, and a purchase platform with audit records and human checks."),
+        bullet("Also delivered source-backed internal answers, an evidence-led sales meeting review, and a live purchase platform with audit records and human checks."),
     ]),
     p("Executive Assistant to CEO, Founder's Office  |  Sigma Solve  |  Previous role", "role"),
     bullet("Acted as the CEO's operational right hand, owning priorities and cross-functional follow-through across engineering, delivery, HR, and leadership; supported business-transformation work from intake to closure."),
@@ -108,7 +109,7 @@ story += [
     bullet("<b>HippoMeet and Tools Hub:</b> Self-hosted demo scheduling with per-rep hours and team routing; one Google sign-in home for internal tools and workflow maps."),
     bullet("<b>Lead Cleanup:</b> Built a contact qualification flow for CSV and XLSX exports with duplicate checks, explainable rules, provisional Jev AI suggestions, and a reviewer queue before outreach export."),
     bullet("<b>Sales Meeting Punctuality:</b> Combined scheduled meeting times with measured join evidence in a reviewer dashboard; uncertain records remain unverified rather than becoming performance findings."),
-    bullet("<b>Purchase Management:</b> Built a pre-launch request-to-payment workflow with role-based approvals, audit records, and purchase-order, receipt, and invoice matching."),
+    bullet("<b>Purchase Management:</b> Built and launched a request-to-payment workflow, live since October 2026, with role-based approvals, audit records, and purchase-order, receipt, and invoice matching."),
     bullet("<b>Independent products:</b> Built MakeCV, StreamFree, and YT Transcriber across AI-assisted workflows, responsive web experiences, and resilient data extraction."),
     section("Skills and tools"),
     p("<b>Business:</b> Requirements, process design, decision support, reporting, stakeholder management, SOPs, and training."),

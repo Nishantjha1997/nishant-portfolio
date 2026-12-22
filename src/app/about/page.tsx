@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { breadcrumbs, jsonLd, person, personId, previewImage, siteUrl, twitterCard, websiteId } from "@/lib/seo";
+import { breadcrumbs, identityUpdated, jsonLd, person, personId, previewImage, siteUrl, twitterCard, websiteId } from "@/lib/seo";
 
 const share = {
   title: "About Nishant Jha | AI Adoption Lead",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const timeline = [
-  { period: "Now", role: "Executive, Founder's Office", org: "CallHippo, Ahmedabad", text: "Leads company-wide AI adoption: 20+ AI bots live across analytics, finance, SEO and marketing, operations, and support; 40+ people trained; 80+ shared automations. Also built HippoMeet (sales demo scheduling), Tools Hub, and revenue and churn signals." },
+  { period: "Now", role: "Executive, Founder's Office", org: "CallHippo, Ahmedabad", text: "Leads company-wide AI adoption: 20+ AI bots live across analytics, finance, SEO and marketing, operations, and support; 40+ people trained; 80+ shared automations. Also built HippoMeet (sales demo scheduling), Tools Hub, and revenue and churn signals. Brainiacly, a knowledge-transfer product, is in public beta." },
   { period: "Previous", role: "Executive Assistant to CEO", org: "Sigma Solve", text: "The CEO's operational right hand: leadership reporting, dashboards, SOPs, and automations across HR systems, Asana, Gmail, Google Sheets, and GitLab." },
   { period: "2024–25", role: "IT Trainer", org: "Vagaro Technologies", text: "Product training and documentation, SDLC coordination, and mentoring a team of trainers." },
   { period: "2020–24", role: "Customer Support Representative & SME", org: "TTEC India", text: "Improved CSAT and resolution time by 25% each and onboarded 100+ new hires." },
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "What has Nishant Jha built?",
-    a: "Company-wide GrokBot agent teams, HippoMeet (website demo booking with sales-team routing), Tools Hub (one sign-in home for internal tools), GitLab access automation (access requests cut from up to 24 hours to 30 minutes), revenue and churn signals, and independent products such as MakeCV, StreamFree, and YT Transcriber.",
+    a: "Company-wide GrokBot agent teams, Brainiacly (a knowledge-transfer product in public beta), HippoMeet (website demo booking with sales-team routing), Tools Hub (one sign-in home for internal tools), GitLab access automation (access requests cut from up to 24 hours to 30 minutes), revenue and churn signals, and independent products such as MakeCV, StreamFree, and YT Transcriber.",
   },
   {
     q: "What tools does Nishant Jha use?",
@@ -65,7 +65,7 @@ export default function AboutPage() {
       name: "About Nishant Jha",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
-      dateModified: "2026-11-12",
+      dateModified: identityUpdated,
       inLanguage: "en-IN",
     },
     {
@@ -88,8 +88,8 @@ export default function AboutPage() {
         <p className="section-index">01 / WHAT I DO</p>
         <h2 id="about-now">AI adoption, built end to end</h2>
         <div className="about-prose">
-          <p>I&apos;m Nishant Jha, and I live and work in Ahmedabad. In the Founder&apos;s Office at CallHippo I work with leadership on priorities, operations, and decisions. AI has turned a growing part of that job into building: I find the manual work in each team, build bots and internal tools to take it over, and help people adopt them.</p>
-          <p>So far that means 20+ AI bots live across business and data analytics, finance, SEO and marketing, internal operations, and support; 40+ colleagues trained to run their own agent teams; and a shared register of 80+ automations, each with an owner, a schedule, and a human check.</p>
+          <p>I&apos;m Nishant Jha, and I live and work in Ahmedabad. In the Founder&apos;s Office at CallHippo I work with leadership on priorities, operations, and decisions. AI has turned a growing part of that job into building: I find the manual work in each team, build bots and internal tools to take it over, and help people adopt them. One of those tools, for knowledge transfer, is now Brainiacly, a SaaS product in public beta.</p>
+          <p>So far that means 20+ AI bots live across business and data analytics, finance, SEO and marketing, internal operations, and support; 40+ colleagues trained to run their own agent teams; and a shared register of 80+ automations, each with an owner, a schedule, and a human check. In November 2026 I also gave an AI adoption keynote to two outside companies.</p>
           <p>See the <Link href="/work/grokbot-rollout">GrokBot rollout case study</Link>, the <Link href="/#bots">bot army overview</Link>, or <Link href="/#work">all selected work</Link>.</p>
         </div>
       </section>

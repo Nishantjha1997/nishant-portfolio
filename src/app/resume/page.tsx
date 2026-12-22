@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { breadcrumbs, jsonLd, personId, previewImage, siteUrl, twitterCard, websiteId } from "@/lib/seo";
+import { breadcrumbs, identityUpdated, jsonLd, personId, previewImage, siteUrl, twitterCard, websiteId } from "@/lib/seo";
 
 const share = {
   title: "Nishant Jha Resume | AI Adoption Lead",
@@ -25,12 +25,13 @@ const experience = [
     title: "Executive, Founder's Office",
     company: "CallHippo",
     details: [
-      "Lead company-wide AI adoption on GrokBot: 20+ bots live across analytics, finance, SEO and marketing, internal operations, and support; 40+ people trained to run their own agent teams.",
+      "Lead company-wide AI adoption on GrokBot: 20+ bots live across analytics, finance, SEO and marketing, internal operations, and support; 40+ people trained to run their own agent teams. Gave an AI adoption keynote to two outside companies in November 2026.",
       "Built a shared register of 80+ team automations (owner, schedule, status, where results go) and kept a human approval step in every bot that acts.",
       "Cut support and refund handling time by about 90% with the Support Head and Refund bots, which answer from cited company knowledge and check account history before a decision.",
-      "Built and shipped HippoMeet (website demo booking with sales-team routing) and Tools Hub (one sign-in home for six internal tools and their workflow maps).",
+      "Built and shipped HippoMeet (all sales demo booking, with sales-team routing and AI voice reminder calls) and Tools Hub (one sign-in home for 10 internal tools and 39 documented workflows).",
+      "Turned an internal knowledge-transfer capture tool into Brainiacly, a SaaS product in public beta since 14 December 2026.",
       "Flagged about $10K MRR of at-risk paying accounts before renewal and designed a controlled price-change test; set up hiring and an agent team for a new AI builders function.",
-      "Partner with leadership, operations, and engineering on source-backed internal answers, evidence-led meeting reviews, and a purchase platform with audit records and human checks.",
+      "Partner with leadership, operations, and engineering on source-backed internal answers, evidence-led meeting reviews, and a live purchase platform with audit records and human checks.",
     ],
   },
   {
@@ -99,7 +100,7 @@ export default function ResumePage() {
       mainEntity: { "@id": personId },
       about: { "@id": personId },
       isPartOf: { "@id": websiteId },
-      dateModified: "2026-11-12",
+      dateModified: identityUpdated,
       inLanguage: "en-IN",
     },
     breadcrumbs([{ name: "Resume", path: "/resume" }]),

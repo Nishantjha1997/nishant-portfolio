@@ -5,7 +5,7 @@ Public portfolio for Nishant Jha — Executive, Founder's Office at CallHippo, f
 ## What is included
 
 - Recruiter-focused homepage with verified experience, operating strengths, and measurable outcomes.
-- Detailed, sanitized case studies, led by the company-wide GrokBot rollout (with a bot-fleet section showing each bot's role and human check), HippoMeet, Tools Hub, AI Builders Team, Revenue & Churn Signals, AI Video Ad Pipeline, and Competitor Talent Map, plus MakeCV — FlowCreate, StreamFree, YT Transcriber, GitLab Access Automation, Claude Usage Uploader, My Fitness Blueprint, Operations Insights, and earlier CallHippo work.
+- Detailed, sanitized case studies, led by the company-wide GrokBot rollout (with a bot-fleet section showing each bot's role and human check), Brainiacly, HippoMeet, Tools Hub, AI Builders Team, Revenue & Churn Signals, AI Video Ad Pipeline, Competitor Talent Map, and Customer Switching Research, plus MakeCV — FlowCreate, StreamFree, YT Transcriber, GitLab Access Automation, Claude Usage Uploader, My Fitness Blueprint, Operations Insights, and earlier CallHippo work.
 - A public profile portrait in the homepage hero and Person structured metadata. Personal phone details remain excluded from the public HTML.
 - A beta YT Transcriber link beside Labs and a project case study at `/work/yt-transcriber`.
 - Working text-to-speech lab at `/labs/ai-tts`, using device-provided browser speech with voice, speed, pitch, pause, resume, stop, and script download controls.
@@ -37,4 +37,4 @@ npm run build
 
 ## Deployment
 
-The repository is connected to the `nishant-portfolio` Vercel project and deploys from `main`. The production domain is `https://nishant.top`; `www.nishant.top` permanently redirects to the apex domain. Both domains have valid Vercel configuration.
+`https://nishant.top` is served by the `nishant-portfolio` project in the `callhippo` Vercel team. That project is not connected to GitHub, so publish from an up-to-date `main` with `vercel deploy --prod`. `www.nishant.top` and the production `vercel.app` addresses permanently redirect to the apex domain.
